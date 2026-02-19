@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAVII — AI-Agenten für Ihr Unternehmen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navi-dark: #0a1628;
+            --navi-deep: #0d1f35;
+            --navi-forest: #1a3a52;
+            --navi-glow: #00d4ff;
+            --navi-cyan: #00f0ff;
+            --navi-teal: #00b8a9;
+            --navi-bio: #39ff14;
+            --text-primary: #e6f7ff;
+            --text-secondary: #8fb8d4;
+            --text-muted: #5a8aaa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Urgency Banner */
+        .urgency-banner {
+            background: linear-gradient(90deg, rgba(220, 38, 38, 0.9), rgba(185, 28, 28, 0.9));
+            color: white;
+            text-align: center;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+        }
+
+        .urgency-banner strong {
+            color: #fecaca;
+            font-weight: 700;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navi-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(0, 184, 169, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 60% at 50% 100%, rgba(57, 255, 20, 0.04) 0%, transparent 50%);
+        }
+
+        .floating-orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--navi-glow); top: -100px; right: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: var(--navi-teal); bottom: 20%; left: -100px; animation-delay: -7s; }
+        .orb-3 { width: 250px; height: 250px; background: var(--navi-bio); top: 50%; right: 10%; animation-delay: -14s; opacity: 0.2; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        nav {
+            position: fixed; top: 36px; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            background: linear-gradient(to bottom, rgba(10, 22, 40, 0.95), transparent);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-content {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem; font-weight: 700; color: var(--navi-cyan);
+            text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--navi-cyan), var(--navi-teal));
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal));
+            color: var(--navi-dark); text-decoration: none; border-radius: 8px;
+            font-weight: 600; font-size: 0.9rem;
+            transition: all 0.3s ease; box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 5px 30px rgba(0, 212, 255, 0.5); }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: rgba(26, 58, 82, 0.5); border-top: 1px solid rgba(0, 212, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2); padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .trust-content {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .trust-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+
+        .trust-icon {
+            width: 24px; height: 24px; background: var(--navi-teal);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; color: var(--navi-dark); font-weight: 700;
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: flex; justify-content: center; gap: 3rem; margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat { text-align: center; }
+        .hero-stat .number {
+            font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700;
+            color: var(--navi-cyan); display: block;
+        }
+        .hero-stat .label { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* Sticky Bottom Bar */
+        .sticky-cta {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(10, 22, 40, 0.98); backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 1rem 2rem; z-index: 1000;
+            transform: translateY(100%); transition: transform 0.3s ease;
+        }
+
+        .sticky-cta.visible { transform: translateY(0); }
+
+        .sticky-content {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+
+        .sticky-text { color: var(--text-secondary); font-size: 0.95rem; }
+        .sticky-text strong { color: var(--text-primary); }
+
+
+        .hero {
+            min-height: 90vh; display: flex; align-items: center;
+            padding: 10rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 1000px; margin: 0 auto; text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem; font-weight: 700; line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--navi-cyan) 50%, var(--navi-teal) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem; color: var(--text-secondary);
+            margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal));
+            color: var(--navi-dark); text-decoration: none; border-radius: 12px;
+            font-weight: 600; font-size: 1.1rem;
+            transition: all 0.3s ease; box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            border: none; cursor: pointer; display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0, 212, 255, 0.6); }
+
+        .btn-secondary {
+            padding: 1rem 2rem; background: transparent;
+            color: var(--navi-cyan); text-decoration: none; border-radius: 12px;
+            font-weight: 600; font-size: 1rem;
+            border: 2px solid var(--navi-glow); transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { background: rgba(0, 212, 255, 0.1); box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); }
+
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem; font-weight: 600; text-align: center;
+            margin-bottom: 1rem; color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center; color: var(--text-secondary);
+            font-size: 1.1rem; margin-bottom: 3rem;
+        }
+
+        .packages-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.4), rgba(13, 31, 53, 0.6));
+            border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 20px;
+            padding: 2rem; transition: all 0.3s ease;
+            display: flex; flex-direction: column;
+        }
+        .package-card:hover {
+            border-color: var(--navi-glow);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .package-header {
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            padding-bottom: 1.5rem; margin-bottom: 1.5rem;
+        }
+
+        .package-icon {
+            font-size: 2.5rem; margin-bottom: 1rem;
+        }
+
+        .package-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem; font-weight: 600;
+            color: var(--navi-cyan); margin-bottom: 0.5rem;
+        }
+
+        .package-result {
+            color: var(--text-secondary); font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .package-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem; font-weight: 700;
+            color: var(--text-primary); margin: 1rem 0;
+        }
+
+        .package-price span {
+            font-size: 1rem; color: var(--text-muted); font-weight: 400;
+        }
+
+        .package-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .package-section h4 {
+            font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--navi-teal);
+            margin-bottom: 0.75rem;
+        }
+
+        .package-section ul {
+            list-style: none;
+        }
+
+        .package-section li {
+            padding: 0.4rem 0; color: var(--text-secondary);
+            font-size: 0.9rem; padding-left: 1.2rem; position: relative;
+        }
+
+        .package-section li::before {
+            content: '→'; position: absolute; left: 0;
+            color: var(--navi-glow); font-size: 0.8rem;
+        }
+
+        .package-section.not-included li::before {
+            content: '×'; color: var(--text-muted);
+        }
+
+        .package-section.not-included li {
+            color: var(--text-muted);
+        }
+
+        .full-suite {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 184, 169, 0.1));
+            border: 2px solid var(--navi-glow);
+            position: relative; overflow: hidden;
+        }
+
+        .full-suite::before {
+            content: 'BESTSELLER';
+            position: absolute; top: 20px; right: -40px;
+            background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal));
+            color: var(--navi-dark); padding: 0.5rem 3rem;
+            font-size: 0.75rem; font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .setup-section {
+            background: rgba(26, 58, 82, 0.3);
+            border-radius: 20px; padding: 3rem; margin-top: 4rem;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .setup-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+        }
+
+        .setup-price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem; font-weight: 700;
+            color: var(--navi-cyan);
+        }
+
+        .how-it-works {
+            background: linear-gradient(to bottom, rgba(13, 31, 53, 0.5), transparent);
+        }
+
+        .steps {
+            display: flex; justify-content: center; gap: 2rem;
+            margin-top: 3rem; flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1; min-width: 280px; max-width: 350px;
+            text-align: center; padding: 2rem;
+            background: rgba(26, 58, 82, 0.3);
+            border-radius: 16px; border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .step-number {
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal));
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 700; color: var(--navi-dark);
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.2rem; color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: var(--text-secondary); font-size: 0.95rem;
+        }
+
+        .faq {
+            max-width: 900px; margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(26, 58, 82, 0.3);
+            border-radius: 12px; margin-bottom: 1rem;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem; cursor: pointer;
+            font-weight: 600; color: var(--text-primary);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem; color: var(--text-secondary);
+            line-height: 1.7; display: none;
+        }
+
+        .faq-item.active .faq-answer { display: block; }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.05));
+        }
+
+        .cta-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem; font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            padding: 3rem 2rem; text-align: center;
+            border-top: 1px solid rgba(0, 212, 255, 0.1);
+            color: var(--text-muted); font-size: 0.9rem;
+        }
+
+        .footer-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem; font-weight: 700;
+            color: var(--navi-cyan); margin-bottom: 0.5rem;
+        }
+
+        /* ROI Calculator */
+        .roi-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(0, 184, 169, 0.05));
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 5rem 2rem;
+        }
+
+        .roi-calculator {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(26, 58, 82, 0.5);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .roi-calculator h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .roi-input-group {
+            margin-bottom: 2rem;
+        }
+
+        .roi-input-group label {
+            display: block;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .roi-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(10, 22, 40, 0.8);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .roi-input:focus {
+            outline: none;
+            border-color: var(--navi-glow);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .roi-slider {
+            width: 100%;
+            margin-top: 1rem;
+            -webkit-appearance: none;
+            height: 8px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .roi-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .roi-result {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 184, 169, 0.15));
+            border: 2px solid var(--navi-glow);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .roi-result-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .roi-result-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--navi-cyan);
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .roi-result-note {
+            color: var(--navi-teal);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .packages-grid { grid-template-columns: 1fr; }
+            .setup-grid { grid-template-columns: 1fr; text-align: center; }
+            .steps { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .package-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+        🔥 <strong>Nur noch 3 Setup-Slots</strong> für Februar verfügbar — Erste Beratung kostenlos
+    </div>
+
+    <div class="bg-glow">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">N</div>
+                NAVII
+            </a>
+            <a href="#cta" class="nav-cta">Kostenlosen Check vereinbaren</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sparen Sie 10-20 Stunden pro Woche mit einem AI-Assistenten</h1>
+            <p class="subtitle">Stellen Sie sich ein Team aus 8 spezialisierten AI-Agenten ein — die 24/7 arbeiten, nie krank werden, und Aufgaben in Minuten statt Stunden erledigen. Ohne Einarbeitung. Ohne Management. Ohne Kündigungsfrist.</p>
+            <a href="#cta" class="btn-primary">Kostenlosen Check vereinbaren</a>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-content">
+            <div class="trust-item">
+                <div class="trust-icon">🔒</div>
+                <span>SSL Verschlüsselt</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🇪🇺</div>
+                <span>DSGVO Konform</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">⚡</div>
+                <span>24/7 Verfügbar</span>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🏢</div>
+                <span>Made in Germany</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROI Calculator -->
+    <section class="roi-section" id="rechner">
+        <div class="container">
+            <h2 class="section-title">Berechnen Sie Ihre Ersparnis</h2>
+            <p class="section-subtitle">Wie viel kostet Sie Ihre manuelle Arbeit wirklich?</p>
+            
+            <div class="roi-calculator">
+                <div class="roi-input-group">
+                    <label>Ihr Stundensatz (€/Stunde)</label>
+                    <input type="number" class="roi-input" id="hourlyRate" value="100" min="50" max="500" oninput="calculateROI()">
+                </div>
+                
+                <div class="roi-input-group">
+                    <label>Stunden pro Woche für administrative Aufgaben: <span id="hoursValue" style="color: var(--navi-cyan); font-weight: 700;">15</span> Stunden</label>
+                    <input type="range" class="roi-slider" id="hoursPerWeek" value="15" min="5" max="40" oninput="calculateROI()">
+                </div>
+                
+                <div class="roi-result">
+                    <div class="roi-result-label">Ihre jährlichen Kosten für manuelle Arbeit</div>
+                    <div class="roi-result-amount" id="yearlyCost">€78.000</div>
+                    <div class="roi-result-note">Mit NAVII ab €699/Monat — ROI nach 2-3 Monaten</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calculateROI() {
+            const rate = parseInt(document.getElementById('hourlyRate').value) || 100;
+            const hours = parseInt(document.getElementById('hoursPerWeek').value) || 15;
+            const yearly = rate * hours * 48; // 48 Wochen (4 Wochen Urlaub)
+            
+            document.getElementById('hoursValue').textContent = hours;
+            document.getElementById('yearlyCost').textContent = '€' + yearly.toLocaleString('de-DE');
+        }
+    </script>
+
+    <section id="packages">
+        <div class="container">
+            <h2 class="section-title">Die 8 AI-Agenten</h2>
+            <p class="section-subtitle">Wählen Sie einzelne Agenten oder buchen Sie die Full Suite mit allen 8</p>
+
+            <div class="packages-grid">
+                <!-- Package A+B Combined -->
+                <div class="package-card" style="border: 2px solid var(--navi-glow); position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 20px; right: -35px; background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal)); color: var(--navi-dark); padding: 0.4rem 2.5rem; font-size: 0.75rem; font-weight: 700; transform: rotate(45deg);">BESTSELLER</div>
+                    <div class="package-header">
+                        <div class="package-icon">📧</div>
+                        <div class="package-name">Inbox AI</div>
+                        <div class="package-result">Ihr Postfach denkt mit: Sortiert, priorisiert und antwortet vollautomatisch.</div>
+                        <div class="package-price">€1.499<span>/Monat</span></div>
+                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Statt €1.998 für Reply + Intelligence einzeln</div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Dienstleister mit 50+ E-Mails/Tag</li>
+                            <li>Geschäftsführer mit überfülltem Posteingang</li>
+                            <li>Teams ohne dedizierte Assistenz</li>
+                            <li>Support-Anfragen (Kundenservice)</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Smarte Organisation</h4>
+                        <ul>
+                            <li>Automatische Kategorisierung</li>
+                            <li>Priorisierung nach Absender & Dringlichkeit</li>
+                            <li>TL;DR Zusammenfassungen pro Thread</li>
+                            <li>Flagging von Deadlines & Action-Items</li>
+                            <li>Automatisches Archivieren erledigter Mails</li>
+                            <li>Dashboard mit E-Mail-Statistiken</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Automatische Antworten</h4>
+                        <ul>
+                            <li>AI liest & versteht Kontext jeder E-Mail</li>
+                            <li>Automatische Antworten (90% aller Mails)</li>
+                            <li>Lernfähig: Passt sich Ihrem Schreibstil an</li>
+                            <li>Markierung komplexer Anfragen für Freigabe</li>
+                            <li>Mehrsprachig (DE, EN)</li>
+                            <li>Reaktionszeit < 5 Min (24/7)</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Integrationen</h4>
+                        <ul>
+                            <li>Gmail, Outlook, Microsoft 365</li>
+                            <li>Notion / Asana / Trello</li>
+                            <li>CRM-Connect (HubSpot, Pipedrive)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package C -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">📅</div>
+                        <div class="package-name">Executive Calendar</div>
+                        <div class="package-result">Ihr Kalender managt sich selbst. Termine werden gebucht, verschoben, vorbereitet.</div>
+                        <div class="package-price">€1.499<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Geschäftsführer mit vollem Kalender</li>
+                            <li>Berater mit Kundenterminen</li>
+                            <li>Verkaufsteams mit vielen Pitches</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>Selbstbuchungs-Links</li>
+                            <li>Automatische Terminvorschläge</li>
+                            <li>Erinnerungen (24h + 1h vorher)</li>
+                            <li>Automatisches Rescheduling</li>
+                            <li>Pufferzeiten konfigurierbar</li>
+                            <li>Vorbereitungs-Dossiers</li>
+                            <li>Google Calendar, Outlook, Calendly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package D -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">💶</div>
+                        <div class="package-name">Invoice Workflow</div>
+                        <div class="package-result">Rechnungen schreiben, versenden, verfolgen — vollautomatisiert.</div>
+                        <div class="package-price">€1.399<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Dienstleister mit wiederkehrenden Abrechnungen</li>
+                            <li>Agenturen mit Projekt-Billing</li>
+                            <li>Berater mit Stundensatz-Abrechnung</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>Automatische Rechnungserstellung</li>
+                            <li>Versand per E-Mail mit PDF</li>
+                            <li>Zahlungseingangs-Überwachung</li>
+                            <li>Automatische Mahnungen (1., 2., 3.)</li>
+                            <li>Monatliche Reports</li>
+                            <li>Lexware, Datev, sevDesk Integration</li>
+                            <li>MwSt-Handling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package E -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">🔍</div>
+                        <div class="package-name">Competitive Intelligence</div>
+                        <div class="package-result">Wissen Sie jede Woche genau, was Ihre Konkurrenz macht.</div>
+                        <div class="package-price">€999<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Marketing-Leads in wettbewerbsintensiven Branchen</li>
+                            <li>E-Commerce-Betreiber</li>
+                            <li>Agenturen mit Pitch-Druck</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>Überwachung von 5-10 Wettbewerbern</li>
+                            <li>Wöchentlicher Report</li>
+                            <li>Ad Library Monitoring</li>
+                            <li>Keyword-Ranking-Tracking</li>
+                            <li>Content-Ideen-Generator</li>
+                            <li>Sentiment-Analyse</li>
+                            <li>Preis-Monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package F -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">⭐</div>
+                        <div class="package-name">Review Response</div>
+                        <div class="package-result">Jede Google-Bewertung wird innerhalb von 2 Stunden beantwortet.</div>
+                        <div class="package-price">€699<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Lokale Dienstleister</li>
+                            <li>Unternehmen mit vielen Standorten</li>
+                            <li>Branchen mit Review-Abhängigkeit</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>Google Reviews Monitoring</li>
+                            <li>Automatische Antworten (4-5 Sterne)</li>
+                            <li>Vorschläge für negative Reviews</li>
+                            <li>Trend-Analyse</li>
+                            <li>Alerting bei negativen Reviews</li>
+                            <li>Wöchentlicher Report</li>
+                            <li>Mehrsprachige Antworten</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package G -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">🎯</div>
+                        <div class="package-name">Lead Qualification</div>
+                        <div class="package-result">Nur qualifizierte Leads kommen zu Ihnen. Unqualifizierte werden automatisch abgelehnt.</div>
+                        <div class="package-price">€1.799<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>B2B-Dienstleister mit vielen Anfragen</li>
+                            <li>Unternehmen mit definiertem ICP</li>
+                            <li>Verkaufsteams ohne Zeit für Tire-Kicker</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>BANT-Bewertung jeder Anfrage</li>
+                            <li>Automatische Absage bei Unqualifizierten</li>
+                            <li>Qualifizierte Leads: Terminbuchung</li>
+                            <li>Unklare Leads: Nachfragen</li>
+                            <li>CRM Integration</li>
+                            <li>Lead-Scoring</li>
+                            <li>Wöchentlicher Report</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package H -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-icon">📄</div>
+                        <div class="package-name">Document Processing</div>
+                        <div class="package-result">Dokumente werden automatisch gelesen, kategorisiert und Daten extrahiert.</div>
+                        <div class="package-price">€1.299<span>/Monat</span></div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Unternehmen mit hohem Dokumenten-Aufkommen</li>
+                            <li>Buchhaltungs-Abteilungen</li>
+                            <li>Rechtsabteilungen</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>OCR & Datenextraktion</li>
+                            <li>Automatische Kategorisierung</li>
+                            <li>Datenexport zu ERP/CRM</li>
+                            <li>Dubletten-Erkennung</li>
+                            <li>Archivierung mit Suche</li>
+                            <li>Compliance-Check</li>
+                            <li>Wöchentlicher Report</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Package I - Website Builder -->
+                <div class="package-card featured">
+                    <div class="package-badge">Neu</div>
+                    <div class="package-header">
+                        <div class="package-icon">🌐</div>
+                        <div class="package-name">Website Builder & Optimizer</div>
+                        <div class="package-result">Professionelle Website erstellen, optimieren, pflegen — automatisch</div>
+                        <div class="package-price">€1.899<span>/Monat</span></div>
+                        
+                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">
+                            Statt €4.500 für Webdesigner + SEO-Agentur
+                        </div>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Ideal für</h4>
+                        <ul>
+                            <li>Unternehmen ohne Website oder veraltete Seite</li>
+                            <li>Agenturen mit vielen Kundenwebsites</li>
+                            <li>E-Commerce mit ständigen Produktupdates</li>
+                            <li>Startups die schnell online gehen wollen</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section">
+                        <h4>Was drin ist</h4>
+                        <ul>
+                            <li>Komplette Website-Erstellung (bis 10 Seiten)</li>
+                            <li>Responsive Design (Mobile-first)</li>
+                            <li>SEO-Optimierung (Meta-Tags, Keywords)</li>
+                            <li>Performance-Optimierung (Ladezeit, Core Web Vitals)</li>
+                            <li>Content-Updates (Texte, Bilder, Blog-Posts)</li>
+                            <li>Google Analytics Integration</li>
+                            <li>Conversion-Tracking (Hotjar, Pixel)</li>
+                            <li>SSL-Zertifikat & Sicherheit</li>
+                            <li>Hosting inklusive (Cloudflare/Netlify)</li>
+                            <li>Monatliche Optimierung nach Daten</li>
+                        </ul>
+                    </div>
+
+                    <div class="package-section not-included">
+                        <h4>Nicht enthalten</h4>
+                        <ul>
+                            <li>Custom Entwicklung (Shopify Apps, Plugins)</li>
+                            <li>Logo-Design / Branding (nur Implementierung)</li>
+                            <li>Fotografie / Videoproduktion</li>
+                            <li>Paid Advertising (nur Tracking-Einrichtung)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Full Suite - PROMINENT -->
+                <div class="package-card full-suite" style="grid-column: 1 / -1; max-width: 1000px; margin: 0 auto; width: 100%; background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 184, 169, 0.15)); border: 3px solid var(--navi-glow); position: relative; overflow: hidden; padding: 3rem;">
+                    <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--navi-glow), var(--navi-teal), var(--navi-glow));"></div>
+                    
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="display: inline-block; background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal)); color: var(--navi-dark); padding: 0.5rem 1.5rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;">BESTSELLER</div>
+                        <div class="package-icon" style="font-size: 4rem; margin: 1rem 0;">🚀</div>
+                        <div class="package-name" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Full Suite</div>
+                        <div class="package-result" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 1.5rem;">Ein komplettes AI-Team, das 80% Ihrer administrativen Arbeit übernimmt. Alle 8 Agenten inklusive.</div>
+                        <div class="package-price" style="font-size: 3.5rem; margin: 1rem 0;">€6.699<span style="font-size: 1.2rem;">/Monat</span></div>
+                        <div style="color: var(--text-muted); font-size: 1rem; text-decoration: line-through; margin-bottom: 0.5rem;">Statt €12.469 bei Einzelbuchung</div>
+                        <div style="color: var(--navi-teal); font-size: 1.1rem; font-weight: 600;">✓ Sie sparen €5.770/Monat (46% Rabatt)</div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                        <div class="package-section">
+                            <h4 style="font-size: 1rem;">Alle 8 Agenten inklusive</h4>
+                            <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                                <li>Inbox AI (Reply + Intelligence)</li>
+                                <li>Executive Calendar</li>
+                                <li>Invoice Workflow</li>
+                                <li>Competitive Intelligence</li>
+                                <li>Review Response</li>
+                                <li>Lead Qualification</li>
+                                <li>Document Processing</li>
+                                <li style="color: var(--navi-glow); font-weight: 600;">+ Website Builder & Optimizer</li>
+                            </ul>
+                        </div>
+
+                        <div class="package-section">
+                            <h4 style="font-size: 1rem;">Exklusive Full Suite Benefits</h4>
+                            <ul>
+                                <li style="color: var(--navi-glow);">🔥 Priorisierter Support (&lt; 2h)</li>
+                                <li>📞 Wöchentliche Strategie-Calls</li>
+                                <li>⚡ Doppelte Kapazität pro Agent</li>
+                                <li>🎯 Custom Integrationen</li>
+                                <li>📊 Zentraler Dashboard</li>
+                                <li>✅ 99% Uptime-Garantie</li>
+                                <li>💼 Quarterly Business Reviews</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#kontakt" style="display: inline-block; padding: 1.2rem 3rem; background: linear-gradient(135deg, var(--navi-glow), var(--navi-teal)); color: var(--navi-dark); text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 1.2rem; box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);">Full Suite anfragen →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setup Section -->
+            <div class="setup-section">
+                <div class="setup-grid">
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Einmalige Setup-Fee</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Für Implementierung, Integration und Training Ihres Teams.</p>
+                        
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li style="padding: 0.5rem 0;">✓ Kickoff-Workshop (2h)</li>
+                            <li style="padding: 0.5rem 0;">✓ System-Setup & Integrationen</li>
+                            <li style="padding: 0.5rem 0;">✓ Team-Training (1h)</li>
+                            <li style="padding: 0.5rem 0;">✓ Dokumentation & Notfall-Pläne</li>
+                            <li style="padding: 0.5rem 0;">✓ 30 Tage Onboarding-Support</li>
+                        </ul>
+
+                        <p style="margin-top: 1.5rem; color: var(--navi-teal); font-size: 0.9rem;">
+                            💡 Reduziert auf €1.500 bei Full Suite oder 3+ Paketen
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="setup-price">€2.500</div>
+                        <p style="color: var(--text-muted);">einmalig · 50% bei Start, 50% bei Go-Live</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Wie es funktioniert</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Kostenloser Check</h3>
+                    <p>15 Minuten. Wir analysieren Ihre Prozesse und empfehlen die richtigen Pakete. Keine Verpflichtung.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Setup & Training</h3>
+                    <p>Woche 1-4: Wir richten die Agenten ein, integrieren Ihre Systeme, trainieren Ihr Team.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Betrieb & Optimierung</h3>
+                    <p>Die Agenten arbeiten 24/7. Sie geben Freigaben bei Bedarf. Wir optimieren kontinuierlich.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Häufige Fragen</h2>
+            
+            <div class="faq">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Wo laufen die Agenten? Local oder Cloud?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ihre Wahl. Local: Auf Ihrem Server (maximale Datenkontrolle). Cloud: Auf unserer Infrastruktur (kein Wartungsaufwand). Full Suite inkludiert Local-Option ohne Aufpreis.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Wie sicher sind meine Daten?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Banken-Level. Ende-zu-Ende-Verschlüsselung, keine Datenweitergabe an Dritte, DSGVO-konform, regelmäßige Security-Audits. Local-Option = Ihre Daten bleiben auf Ihren Servern.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Was kostet es wirklich? Gibt es versteckte Kosten?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Transparent. €1.000/Monat pro Paket (oder €5.000 Full Suite). Einmalig €2.500 Setup-Fee. Keine versteckten Kosten. Kündigung monatlich möglich (30 Tage Frist).
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Wie viel Zeit muss ich investieren?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Setup: 4-6 Stunden über 4 Wochen. Betrieb: 15 Minuten pro Woche für Review/Freigaben. Der Rest läuft autonom.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Kann ich die Agenten kontrollieren? Was ist mit Fehlern?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ja. Jedes Paket definiert "Human-in-the-loop"-Momente. Kritische Entscheidungen erfordern Ihre Freigabe. Fehlerrate bei Standard-Aufgaben: <5%. Bei Fehlern: Sofortige Korrektur durch uns.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Welche Ergebnisse sind typisch?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Zeitersparnis: 10-20 Stunden pro Woche pro Agent. Kosten-Nutzen: ROI nach 2-3 Monaten. Qualität: Schnellere Reaktionszeiten, weniger vergessene Aufgaben, konsistenter Service.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Kann ich einzelne Pakete kombinieren?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ja. Wählen Sie beliebige Kombination. Ab 3 Paketen: Reduzierte Setup-Fee (€1.500 statt €2.500). Full Suite (alle 8 Pakete) ist €6.699/Monat.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                        Was passiert bei Kündigung?
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ihre Daten gehören Ihnen. Export in standardisierte Formate (CSV, JSON). Agenten werden deaktiviert. Keine Sperrung oder Geisel-Daten.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>Bereit, Ihr erstes AI-Team einzustellen?</h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">
+                Vereinbaren Sie einen kostenlosen 15-minütigen Check.
+            </p>
+            
+            <a href="mailto:kontakt@navii-automation.de?subject=Kostenloser%20Check&body=Hallo%20NAVII%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20einen%20kostenlosen%20Check.%0A%0AMeine%20Situation%3A%0A-%20Branche%3A%20%0A-%20Gr%C3%B6%C3%9Fe%3A%20%0A-%20Gr%C3%B6%C3%9Ftes%20Problem%3A%20%0A%0ABeste%20Gr%C3%BC%C3%9Fe" class="btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                Kostenlosen Check vereinbaren
+            </a>
+
+            <p style="margin-top: 1.5rem; color: var(--text-muted);">
+                Oder schreiben Sie uns: <a href="mailto:kontakt@navii-automation.de" style="color: var(--navi-cyan);">kontakt@navii-automation.de</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">NAVII</div>
+        <p>AI-Agenten für Ihr Unternehmen</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Built by Fridolin & NAVII (AI Commander) 🦊</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.package-card, .step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky-cta" id="stickyCta">
+        <div class="sticky-content">
+            <div class="sticky-text">
+                <strong>Nur noch 3 Setup-Slots für Februar</strong> — Erste Beratung kostenlos
+            </div>
+            <a href="mailto:kontakt@navii-automation.de?subject=Kostenloser%20Check" class="nav-cta">
+                Jetzt Termin vereinbaren →
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Sticky CTA visibility
+        const stickyCta = document.getElementById('stickyCta');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>
